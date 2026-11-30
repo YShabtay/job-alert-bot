@@ -3248,5 +3248,53 @@
     "company": "EY",
     "location": "Tel Aviv-Yafo",
     "link": "https://www.linkedin.com/jobs/view/4320109384/"
+  },
+  "https://www.linkedin.com/jobs/view/4496071833/": {
+    "title": "Fraud Analyst - Student position",
+    "source": "LinkedIn",
+    "seen_at": "2026-11-30T08:38:25.174758",
+    "company": "Global-e",
+    "location": "Petah Tikva",
+    "link": "https://www.linkedin.com/jobs/view/4496071833/"
+  },
+  "fp:fraudanalyststudentpositionglobale": {
+    "title": "Fraud Analyst - Student position",
+    "source": "LinkedIn",
+    "seen_at": "2026-11-30T08:38:25.174758",
+    "company": "Global-e",
+    "location": "Petah Tikva",
+    "link": "https://www.linkedin.com/jobs/view/4496071833/"
+  },
+  "https://www.linkedin.com/jobs/view/4493822280/": {
+    "title": "Junior Affiliate Manager & Analyst",
+    "source": "LinkedIn",
+    "seen_at": "2026-11-30T08:38:25.174758",
+    "company": "Plus500™",
+    "location": "Haifa",
+    "link": "https://www.linkedin.com/jobs/view/4493822280/"
+  },
+  "fp:junioraffiliatemanageranalystplus500": {
+    "title": "Junior Affiliate Manager & Analyst",
+    "source": "LinkedIn",
+    "seen_at": "2026-11-30T08:38:25.174758",
+    "company": "Plus500™",
+    "location": "Haifa",
+    "link": "https://www.linkedin.com/jobs/view/4493822280/"
+  },
+  "https://www.linkedin.com/jobs/view/4496064567/": {
+    "title": "Junior Construction Project Manager (1-2 Years of Experience)",
+    "source": "LinkedIn",
+    "seen_at": "2026-11-30T08:38:25.174758",
+    "company": "Manpower TBO Israel",
+    "location": "Rehovot",
+    "link": "https://www.linkedin.com/jobs/view/4496064567/"
+  },
+  "fp:juniorconstructionprojectmanager12yearsofexperiencemanpowertboisrael": {
+    "title": "Junior Construction Project Manager (1-2 Years of Experience)",
+    "source": "LinkedIn",
+    "seen_at": "2026-11-30T08:38:25.174758",
+    "company": "Manpower TBO Israel",
+    "location": "Rehovot",
+    "link": "https://www.linkedin.com/jobs/view/4496064567/"
   }
 }
