@@ -63,6 +63,10 @@ LINKEDIN_KEYWORDS = [
     "Information Systems Student",
     "סטודנט מערכות מידע",
     "סטודנט דאטה",
+    # Defense companies: their own career sites block bots, so search their LinkedIn posts
+    "Elbit Systems",
+    "Israel Aerospace Industries",
+    "Rafael Advanced Defense Systems",
 ]
 
 # Result pages per keyword (10 jobs per page).
