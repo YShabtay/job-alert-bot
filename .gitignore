@@ -10,3 +10,8 @@ hireme_candidates.json
 hireme_sent.json
 apply_offers/
 applications_log.json
+telegram_user.session*
+telegram_groups_state.json
+telegram_groups_state.tmp
+telegram_groups.log
+.env.bak
