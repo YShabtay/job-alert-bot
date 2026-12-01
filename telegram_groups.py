@@ -27,7 +27,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from telethon import TelegramClient
+from telethon.helpers import add_surrogate, del_surrogate
 from telethon.tl.functions.messages import CheckChatInviteRequest
+from telethon.tl.types import MessageEntityTextUrl, MessageEntityUrl
 
 import job_bot as bot
 
@@ -63,8 +65,11 @@ async def resolve_group(client, link):
 
 
 def post_key(text):
-    """Same job reposted in another group = same first 150 letters."""
-    return re.sub(r"\W", "", text.lower())[:150]
+    """Same job reposted in another group = same start of the title line.
+    Channels add the company differently ("X at Global-e", "X – Global-e"),
+    so only the first 40 letters of the first line are compared."""
+    first_line = text.strip().split("\n", 1)[0]
+    return re.sub(r"\W", "", first_line.lower())[:40]
 
 
 def message_link(chat, msg_id):
@@ -98,9 +103,11 @@ STUDENT_FRIENDLY = [
     "no experience",
 ]
 STUDENT_FRIENDLY_PATTERNS = [bot._keyword_pattern(k) for k in STUDENT_FRIENDLY]
-# Research positions for master's/PhD students, not jobs.
+# Research positions for master's/PhD students, and office-manager roles.
 NOT_A_JOB_PATTERNS = [bot._keyword_pattern(k) for k in
-                      ["תואר שני", "תזה", "דוקטורט", "מלגה", "phd", "thesis"]]
+                      ["תואר שני", "תזה", "דוקטורט", "מלגה", "phd", "thesis",
+                       "office manager", "office manger", "מנהל/ת משרד", "מנהלת משרד",
+                       "מנהל משרד"]]
 # Manager titles are kept only for project / product / PMO roles.
 MANAGER_RE = re.compile(r"מנהל|לנהל|manager")
 MANAGER_OK_RE = re.compile(r"פרויקט|מוצר|pmo|project|product")
@@ -143,6 +150,43 @@ def is_relevant(text):
     return any(p.search(lower) for p in STUDENT_FRIENDLY_PATTERNS)
 
 
+# Digest channels post several jobs in one message, each starting with one of
+# these markers ("🔹 Junior BI Developer ..."). Each job is filtered on its own.
+# Matched against the UTF-16 "surrogate" form of the text (see split_items).
+ITEM_MARKERS = re.compile("|".join(re.escape(add_surrogate(m)) for m in ["🔹", "🆕", "💼"]))
+
+
+def _entity_url(entity, surrogate_text):
+    if isinstance(entity, MessageEntityTextUrl):
+        return entity.url
+    if isinstance(entity, MessageEntityUrl):
+        return del_surrogate(surrogate_text[entity.offset:entity.offset + entity.length])
+    return None
+
+
+def split_items(msg):
+    """Return [(text, url)] for a message: one entry per job in digest
+    posts, otherwise the whole post. url is the first link inside that job."""
+    text = msg.message or ""
+    if not text:
+        return []
+    # Entity offsets count UTF-16 units, so work on the surrogate form.
+    st = add_surrogate(text)
+    starts = [m.start() for m in ITEM_MARKERS.finditer(st)]
+    spans = ([(a, b) for a, b in zip(starts, starts[1:] + [len(st)])]
+             if len(starts) >= 2 else [(0, len(st))])
+    items = []
+    for a, b in spans:
+        url = None
+        for entity in msg.entities or []:
+            if a <= entity.offset < b:
+                url = _entity_url(entity, st)
+                if url:
+                    break
+        items.append((del_surrogate(st[a:b]).strip(), url))
+    return items
+
+
 def load_state():
     if STATE_FILE.exists():
         return json.loads(STATE_FILE.read_text(encoding="utf-8"))
@@ -164,7 +208,7 @@ def build_messages(posts):
         if len(preview) > PREVIEW_CHARS:
             preview = preview[:PREVIEW_CHARS].rstrip() + "…"
         block = (f"<b>{i}. {e(post['group'])}</b> · {post['date']}\n{e(preview)}\n"
-                 f'🔗 <a href="{e(post["link"], quote=True)}">לפוסט בקבוצה</a>\n\n')
+                 f'🔗 <a href="{e(post["link"], quote=True)}">לצפייה במשרה</a>\n\n')
         if len(current) + len(block) > bot.TELEGRAM_MAX_LEN:
             messages.append(current)
             current = ""
@@ -193,8 +237,9 @@ async def collect(client, links, state):
             if not last_id and msg.date < since:
                 break
             newest = max(newest, msg.id)
-            text = msg.message or ""
-            if text and is_relevant(text):
+            for text, url in split_items(msg):
+                if not is_relevant(text):
+                    continue
                 key_text = post_key(text)
                 if key_text in sent:
                     continue
@@ -204,7 +249,7 @@ async def collect(client, links, state):
                     "group": getattr(chat, "title", "") or link,
                     "date": msg.date.astimezone().strftime("%d/%m %H:%M"),
                     "text": text,
-                    "link": message_link(chat, msg.id),
+                    "link": url or message_link(chat, msg.id),
                 })
         state[key] = {"title": getattr(chat, "title", ""), "last_id": newest}
         print(f"{getattr(chat, 'title', link)}: {found} matching posts")
