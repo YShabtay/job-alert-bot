@@ -41,6 +41,8 @@ FIRST_RUN_DAYS = bot.MAX_JOB_AGE_DAYS
 MAX_MESSAGES = 500
 # Characters of each post shown in the Telegram digest.
 PREVIEW_CHARS = 350
+# How many sent posts to remember for cross-group dedupe.
+SENT_MEMORY = 1000
 
 
 def invite_hash(link):
@@ -58,6 +60,11 @@ async def resolve_group(client, link):
             raise RuntimeError(f"not a member of the group behind {link}")
         return chat
     return await client.get_entity(link)
+
+
+def post_key(text):
+    """Same job reposted in another group = same first 150 letters."""
+    return re.sub(r"\W", "", text.lower())[:150]
 
 
 def message_link(chat, msg_id):
@@ -83,6 +90,17 @@ EXPERIENCE_RE = re.compile(
     r"|ניסיון של\s*(\d+)")
 EXPERIENCED_WORDS = [bot._keyword_pattern(k) for k in
                      ["מנוסה", "מנוסים", "מנוסות", "experienced"]]
+# Signs that a post without "student"/"junior" still suits a student.
+STUDENT_FRIENDLY = [
+    "משרה חלקית", "חצי משרה", "היקף חלקי", "50%", "ימים בשבוע",
+    "ימי עבודה בשבוע", "גמישות", "גמיש", "ללא ניסיון", "ללא צורך בניסיון",
+    "ניסיון לא חובה", "אין צורך בניסיון", "part time", "part-time",
+    "no experience",
+]
+STUDENT_FRIENDLY_PATTERNS = [bot._keyword_pattern(k) for k in STUDENT_FRIENDLY]
+# Research positions for master's/PhD students, not jobs.
+NOT_A_JOB_PATTERNS = [bot._keyword_pattern(k) for k in
+                      ["תואר שני", "תזה", "דוקטורט", "מלגה", "phd", "thesis"]]
 # Manager titles are kept only for project / product / PMO roles.
 MANAGER_RE = re.compile(r"מנהל|לנהל|manager")
 MANAGER_OK_RE = re.compile(r"פרויקט|מוצר|pmo|project|product")
@@ -99,8 +117,8 @@ def needs_experience(lower):
 def is_relevant(text):
     """Job-post version of job_bot.matches_filters for free-text posts:
     the first line acts as the title, the whole post as the description.
-    Looser than the bot: a post without "student"/"junior" is kept too, as
-    long as it is in the user's fields and doesn't ask for 2+ years."""
+    Looser than the bot: a post without "student"/"junior" is kept too if it
+    is part-time or needs no experience, and doesn't ask for 2+ years."""
     lower = text.lower()
     first_line = lower.strip().split("\n", 1)[0]
     if any(p.search(first_line) for p in bot.EXCLUDE_PATTERNS):
@@ -109,16 +127,20 @@ def is_relevant(text):
         return False
     if any(p.search(lower) for p in bot.FOREIGN_PATTERNS):
         return False
+    if any(p.search(lower) for p in NOT_A_JOB_PATTERNS):
+        return False
     if not any(p.search(lower) for p in bot.ROLE_PATTERNS + EXTRA_ROLE_PATTERNS):
         return False
     if (any(p.search(first_line) for p in bot.LEVEL_PATTERNS)
             or any(p.search(lower) for p in bot.LEVEL_SNIPPET_PATTERNS)):
         return True
+    # No "student"/"junior": keep only part-time or no-experience posts that
+    # a student can actually take.
     if needs_experience(lower):
         return False
     if MANAGER_RE.search(first_line) and not MANAGER_OK_RE.search(first_line):
         return False
-    return True
+    return any(p.search(lower) for p in STUDENT_FRIENDLY_PATTERNS)
 
 
 def load_state():
@@ -154,6 +176,7 @@ def build_messages(posts):
 
 async def collect(client, links, state):
     posts = []
+    sent = set(state.get("_sent", []))
     since = datetime.now(timezone.utc) - timedelta(days=FIRST_RUN_DAYS)
     for link in links:
         try:
@@ -172,6 +195,10 @@ async def collect(client, links, state):
             newest = max(newest, msg.id)
             text = msg.message or ""
             if text and is_relevant(text):
+                key_text = post_key(text)
+                if key_text in sent:
+                    continue
+                sent.add(key_text)
                 found += 1
                 posts.append({
                     "group": getattr(chat, "title", "") or link,
@@ -181,6 +208,7 @@ async def collect(client, links, state):
                 })
         state[key] = {"title": getattr(chat, "title", ""), "last_id": newest}
         print(f"{getattr(chat, 'title', link)}: {found} matching posts")
+    state["_sent"] = list(sent)[-SENT_MEMORY:]
     posts.reverse()  # oldest first
     return posts
 
