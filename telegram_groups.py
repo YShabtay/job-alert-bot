@@ -67,9 +67,40 @@ def message_link(chat, msg_id):
     return f"https://t.me/c/{chat.id}/{msg_id}"  # works for group members
 
 
+# Extra role words for job groups: industrial engineering roles that are a good
+# first step into tech, on top of job_bot.ROLE_KEYWORDS.
+EXTRA_ROLE_KEYWORDS = [
+    "או\"ש", "או״ש", "ארגון ושיטות", "תהליכים", "הטמעה", "erp", "crm",
+    "בקר/ית", "בקר/ת", "בקר.ית", "בקרת פרויקטים", "מהנדס/ת תעשייה",
+    "מהנדס תעשייה", "מהנדסת תעשייה", "יעילות", "שיפור תהליכים", "lean",
+]
+EXTRA_ROLE_PATTERNS = [bot._keyword_pattern(k) for k in EXTRA_ROLE_KEYWORDS]
+
+# Posts that ask for real experience are dropped even without a seniority word:
+# "3 שנות ניסיון", "2-3 years", "ניסיון של 4 שנים", "מנוסה".
+EXPERIENCE_RE = re.compile(
+    r"(\d+)\s*\+?\s*(?:-\s*\d+\s*)?(?:שנות|שנים|שנ'|years|yrs)"
+    r"|ניסיון של\s*(\d+)")
+EXPERIENCED_WORDS = [bot._keyword_pattern(k) for k in
+                     ["מנוסה", "מנוסים", "מנוסות", "experienced"]]
+# Manager titles are kept only for project / product / PMO roles.
+MANAGER_RE = re.compile(r"מנהל|לנהל|manager")
+MANAGER_OK_RE = re.compile(r"פרויקט|מוצר|pmo|project|product")
+
+
+def needs_experience(lower):
+    for m in EXPERIENCE_RE.finditer(lower):
+        years = int(m.group(1) or m.group(2))
+        if years >= 2:
+            return True
+    return any(p.search(lower) for p in EXPERIENCED_WORDS)
+
+
 def is_relevant(text):
     """Job-post version of job_bot.matches_filters for free-text posts:
-    the first line acts as the title, the whole post as the description."""
+    the first line acts as the title, the whole post as the description.
+    Looser than the bot: a post without "student"/"junior" is kept too, as
+    long as it is in the user's fields and doesn't ask for 2+ years."""
     lower = text.lower()
     first_line = lower.strip().split("\n", 1)[0]
     if any(p.search(first_line) for p in bot.EXCLUDE_PATTERNS):
@@ -78,10 +109,16 @@ def is_relevant(text):
         return False
     if any(p.search(lower) for p in bot.FOREIGN_PATTERNS):
         return False
-    if not any(p.search(lower) for p in bot.ROLE_PATTERNS):
+    if not any(p.search(lower) for p in bot.ROLE_PATTERNS + EXTRA_ROLE_PATTERNS):
         return False
-    return (any(p.search(first_line) for p in bot.LEVEL_PATTERNS)
-            or any(p.search(lower) for p in bot.LEVEL_SNIPPET_PATTERNS))
+    if (any(p.search(first_line) for p in bot.LEVEL_PATTERNS)
+            or any(p.search(lower) for p in bot.LEVEL_SNIPPET_PATTERNS)):
+        return True
+    if needs_experience(lower):
+        return False
+    if MANAGER_RE.search(first_line) and not MANAGER_OK_RE.search(first_line):
+        return False
+    return True
 
 
 def load_state():
