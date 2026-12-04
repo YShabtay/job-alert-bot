@@ -3424,5 +3424,101 @@
     "company": "",
     "location": "",
     "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8926926"
+  },
+  "https://www.linkedin.com/jobs/view/4498230439/": {
+    "title": "Graduate Recruitment Analyst",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-04T01:19:43.509475",
+    "company": "Canonical",
+    "location": "Tel Aviv-Yafo",
+    "link": "https://www.linkedin.com/jobs/view/4498230439/"
+  },
+  "fp:graduaterecruitmentanalystcanonical": {
+    "title": "Graduate Recruitment Analyst",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-04T01:19:43.509475",
+    "company": "Canonical",
+    "location": "Tel Aviv-Yafo",
+    "link": "https://www.linkedin.com/jobs/view/4498230439/"
+  },
+  "https://www.linkedin.com/jobs/view/4498139324/": {
+    "title": "Operations Analyst Student",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-04T01:19:43.509475",
+    "company": "Forter",
+    "location": "Tel Aviv-Yafo",
+    "link": "https://www.linkedin.com/jobs/view/4498139324/"
+  },
+  "fp:operationsanalyststudentforter": {
+    "title": "Operations Analyst Student",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-04T01:19:43.509475",
+    "company": "Forter",
+    "location": "Tel Aviv-Yafo",
+    "link": "https://www.linkedin.com/jobs/view/4498139324/"
+  },
+  "https://www.linkedin.com/jobs/view/4498213962/": {
+    "title": "Data Engineer Intern",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-04T01:19:43.509475",
+    "company": "Amazon",
+    "location": "Tel Aviv-Yafo",
+    "link": "https://www.linkedin.com/jobs/view/4498213962/"
+  },
+  "fp:dataengineerinternamazon": {
+    "title": "Data Engineer Intern",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-04T01:19:43.509475",
+    "company": "Amazon",
+    "location": "Tel Aviv-Yafo",
+    "link": "https://www.linkedin.com/jobs/view/4498213962/"
+  },
+  "https://www.linkedin.com/jobs/view/4495413319/": {
+    "title": "Supply Chain Student",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-04T01:19:43.509475",
+    "company": "Elbit Systems Israel",
+    "location": "Rehovot",
+    "link": "https://www.linkedin.com/jobs/view/4495413319/"
+  },
+  "fp:supplychainstudentelbitsystemsisrael": {
+    "title": "Supply Chain Student",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-04T01:19:43.509475",
+    "company": "Elbit Systems Israel",
+    "location": "Rehovot",
+    "link": "https://www.linkedin.com/jobs/view/4495413319/"
+  },
+  "https://www.drushim.co.il/job/39291091/20642fd1": {
+    "title": "מתכנת/אנליסט/בוגר מדעי המחשב מאוניברסיטה",
+    "source": "דרושים",
+    "seen_at": "2026-12-04T01:19:43.509475",
+    "company": "אפרא",
+    "location": "גני תקווה",
+    "link": "https://www.drushim.co.il/job/39291091/20642fd1"
+  },
+  "fp:מתכנתאנליסטבוגרמדעיהמחשבמאוניברסיטהאפרא": {
+    "title": "מתכנת/אנליסט/בוגר מדעי המחשב מאוניברסיטה",
+    "source": "דרושים",
+    "seen_at": "2026-12-04T01:19:43.509475",
+    "company": "אפרא",
+    "location": "גני תקווה",
+    "link": "https://www.drushim.co.il/job/39291091/20642fd1"
+  },
+  "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8928502": {
+    "title": "Supply Chain Student",
+    "source": "AllJobs",
+    "seen_at": "2026-12-04T01:19:43.509475",
+    "company": "אלביט מערכות",
+    "location": "רחובות",
+    "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8928502"
+  },
+  "fp:supplychainstudentאלביטמערכות": {
+    "title": "Supply Chain Student",
+    "source": "AllJobs",
+    "seen_at": "2026-12-04T01:19:43.509475",
+    "company": "אלביט מערכות",
+    "location": "רחובות",
+    "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8928502"
   }
 }
