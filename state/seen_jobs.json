@@ -3520,5 +3520,21 @@
     "company": "אלביט מערכות",
     "location": "רחובות",
     "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8928502"
+  },
+  "https://www.linkedin.com/jobs/view/4495173961/": {
+    "title": "Junior Cyber GRC Analyst",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-05T08:04:56.602604",
+    "company": "Log-On Software",
+    "location": "North District, Israel",
+    "link": "https://www.linkedin.com/jobs/view/4495173961/"
+  },
+  "fp:juniorcybergrcanalystlogonsoftware": {
+    "title": "Junior Cyber GRC Analyst",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-05T08:04:56.602604",
+    "company": "Log-On Software",
+    "location": "North District, Israel",
+    "link": "https://www.linkedin.com/jobs/view/4495173961/"
   }
 }
