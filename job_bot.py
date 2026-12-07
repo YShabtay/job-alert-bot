@@ -725,6 +725,11 @@ def main():
         return
 
     if not new_jobs:
+        # The midday run (QUIET_IF_EMPTY=1) stays silent when there is nothing
+        # new, so the "no new jobs" status arrives at most once a day.
+        if os.getenv("QUIET_IF_EMPTY") and sum(counts.values()) > 0:
+            print("Nothing new - quiet run, no status message.")
+            return
         # Send a short status so a quiet day is distinguishable from a broken run
         if sum(counts.values()) == 0:
             status = ("⚠️ <b>לא התקבלו תוצאות מהחיפוש היום</b>\n"
