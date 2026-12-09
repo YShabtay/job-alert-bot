@@ -557,18 +557,75 @@ def legacy_fingerprint(job):
     return "fp:" + re.sub(r"\W", "", f"{job['title']}|{job['company']}".lower())
 
 
+# A job with the same title seen within this many days counts as the same job
+# when the two company names can't be told apart (see same_company).
+TITLE_DEDUPE_DAYS = 30
+# Hebrew vs English company names only count as a match within this many days
+# (cross-site copies show up together; later on it's likely another company).
+CROSS_LANGUAGE_DAYS = 7
+HEBREW_LETTER = re.compile(r"[\u0590-\u05ff]")
+
+
+def title_key(title):
+    return re.sub(r"\W", "", (title or "").lower())
+
+
+def _company_key(company):
+    return re.sub(r"\W", "", COMPANY_SUFFIXES.sub("", company or "").lower())
+
+
+def same_company(a, b, days_apart=0):
+    """True unless the two names clearly belong to different companies.
+    Sites often leave the company empty (AllJobs) or write it in another
+    language ("אלביט מערכות" vs "Elbit Systems Israel"), so those count as a match."""
+    a, b = _company_key(a), _company_key(b)
+    if not a or not b or a in b or b in a:
+        return True
+    cross_language = bool(HEBREW_LETTER.search(a)) != bool(HEBREW_LETTER.search(b))
+    return cross_language and days_apart <= CROSS_LANGUAGE_DAYS
+
+
+def build_title_index(seen):
+    """{title key: [(company, days ago), ...]} of jobs sent in the last
+    TITLE_DEDUPE_DAYS."""
+    now = datetime.now()
+    index = {}
+    for key, rec in seen.items():
+        # Records from before Oct 2026 have no company field: skip them
+        if key.startswith("fp:") or "company" not in rec:
+            continue
+        try:
+            days_ago = (now - datetime.fromisoformat(rec["seen_at"])).days
+        except (KeyError, ValueError):
+            continue
+        if days_ago <= TITLE_DEDUPE_DAYS:
+            index.setdefault(title_key(rec.get("title")), []).append(
+                (rec.get("company"), days_ago))
+    return index
+
+
+def is_title_duplicate(job, index):
+    return any(same_company(job["company"], company, days_ago)
+               for company, days_ago in index.get(title_key(job["title"]), []))
+
+
 def _add_jobs(jobs, candidates):
     kept = 0
     max_age = MAX_JOB_AGE_DAYS * 86400
     fingerprints = {fingerprint(j) for j in jobs.values()}
+    titles = {}
+    for j in jobs.values():
+        titles.setdefault(title_key(j["title"]), []).append((j["company"], 0))
     for job in candidates:
-        if not job["link"] or job["link"] in jobs or fingerprint(job) in fingerprints:
+        if (not job["link"] or job["link"] in jobs or fingerprint(job) in fingerprints
+                or is_title_duplicate(job, titles)):
             continue
         if job.get("age") is not None and job["age"] > max_age:
             continue
         if matches_filters(job):
             jobs[job["link"]] = job
             fingerprints.add(fingerprint(job))
+            titles.setdefault(title_key(job["title"]), []).append((job["company"], 0))
             kept += 1
     print(f"  {len(candidates)} results, {kept} kept")
     return len(candidates)
@@ -710,9 +767,11 @@ def main():
 
     seen = load_seen()
     jobs, counts = collect_jobs(api_key)
+    title_index = build_title_index(seen)
     new_jobs = [j for j in jobs
                 if j["link"] not in seen and fingerprint(j) not in seen
-                and legacy_fingerprint(j) not in seen]
+                and legacy_fingerprint(j) not in seen
+                and not is_title_duplicate(j, title_index)]
     sources_line = " · ".join(f"{name}: {n}" + (" ⚠️" if n == 0 else "")
                               for name, n in counts.items())
     print(f"Results per source: {sources_line}")

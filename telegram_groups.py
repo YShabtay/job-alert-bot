@@ -45,6 +45,12 @@ MAX_MESSAGES = 500
 PREVIEW_CHARS = 350
 # How many sent posts to remember for cross-group dedupe.
 SENT_MEMORY = 1000
+# Jobs the GitHub bot already sent (LinkedIn, Drushim, ...), so a group post
+# of the same job isn't sent again. The repository is public.
+BOT_SEEN_URL = ("https://raw.githubusercontent.com/YShabtay/job-alert-bot/"
+                "main/state/seen_jobs.json")
+# "Title at Company", "Title - Company", "Title | Company", "Title @ Company"
+TITLE_COMPANY_SPLIT = re.compile(r"\s(?:at|@|[-–—|])\s", re.I)
 
 
 def invite_hash(link):
@@ -64,12 +70,43 @@ async def resolve_group(client, link):
     return await client.get_entity(link)
 
 
-def post_key(text):
-    """Same job reposted in another group = same start of the title line.
-    Channels add the company differently ("X at Global-e", "X – Global-e"),
-    so only the first 40 letters of the first line are compared."""
+def title_and_company(text):
+    """Splits the first line of a post into (job title, company or "")."""
     first_line = text.strip().split("\n", 1)[0]
-    return re.sub(r"\W", "", first_line.lower())[:40]
+    parts = TITLE_COMPANY_SPLIT.split(first_line, maxsplit=1)
+    return parts[0].strip(), (parts[1].strip() if len(parts) > 1 else "")
+
+
+def same_title(a, b):
+    """Equal title keys, or one cut short ("fraudanalyststudent" vs
+    "fraudanalyststudentposition"), as long as the shorter isn't too generic."""
+    short, long_ = sorted((a, b), key=len)
+    return short == long_ or (len(short) >= 15 and long_.startswith(short))
+
+
+def already_sent(title, company, sent):
+    """sent: [{"title": key, "company": ..., "date": ISO}, ...]"""
+    key = bot.title_key(title)
+    now = datetime.now()
+    for rec in sent:
+        if not same_title(key, rec["title"]):
+            continue
+        days_ago = (now - datetime.fromisoformat(rec["date"])).days
+        if days_ago <= bot.TITLE_DEDUPE_DAYS and bot.same_company(
+                company, rec["company"], days_ago):
+            return True
+    return False
+
+
+def load_bot_titles():
+    """Title index of jobs the GitHub bot sent (empty if it can't be fetched)."""
+    try:
+        resp = bot.requests.get(BOT_SEEN_URL, timeout=20)
+        resp.raise_for_status()
+        return bot.build_title_index(resp.json())
+    except Exception as ex:  # the groups still get checked, just without this
+        print(f"Couldn't load the bot's sent jobs: {ex}")
+        return {}
 
 
 def message_link(chat, msg_id):
@@ -218,9 +255,23 @@ def build_messages(posts):
     return messages
 
 
+def load_sent(state):
+    """Sent posts of the last TITLE_DEDUPE_DAYS. Older state kept a plain list
+    of 40-letter keys; those are kept for two more weeks as titles with no company."""
+    sent = state.get("_sent", [])
+    legacy_date = (datetime.now() - timedelta(days=bot.TITLE_DEDUPE_DAYS - 14)
+                   ).isoformat(timespec="seconds")
+    sent = [r if isinstance(r, dict) else {"title": r, "company": "", "date": legacy_date}
+            for r in sent]
+    cutoff = (datetime.now() - timedelta(days=bot.TITLE_DEDUPE_DAYS)).isoformat()
+    return [r for r in sent if r["date"] >= cutoff]
+
+
 async def collect(client, links, state):
     posts = []
-    sent = set(state.get("_sent", []))
+    sent = load_sent(state)
+    bot_titles = load_bot_titles()
+    now = datetime.now().isoformat(timespec="seconds")
     since = datetime.now(timezone.utc) - timedelta(days=FIRST_RUN_DAYS)
     for link in links:
         try:
@@ -240,10 +291,12 @@ async def collect(client, links, state):
             for text, url in split_items(msg):
                 if not is_relevant(text):
                     continue
-                key_text = post_key(text)
-                if key_text in sent:
+                title, company = title_and_company(text)
+                if (already_sent(title, company, sent) or bot.is_title_duplicate(
+                        {"title": title, "company": company}, bot_titles)):
                     continue
-                sent.add(key_text)
+                sent.append({"title": bot.title_key(title), "company": company,
+                             "date": now})
                 found += 1
                 posts.append({
                     "group": getattr(chat, "title", "") or link,
@@ -253,7 +306,7 @@ async def collect(client, links, state):
                 })
         state[key] = {"title": getattr(chat, "title", ""), "last_id": newest}
         print(f"{getattr(chat, 'title', link)}: {found} matching posts")
-    state["_sent"] = list(sent)[-SENT_MEMORY:]
+    state["_sent"] = sent[-SENT_MEMORY:]
     posts.reverse()  # oldest first
     return posts
 
