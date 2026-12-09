@@ -3760,5 +3760,21 @@
     "company": "תוצאות יעוץ והשמה",
     "location": "מספר מקומות",
     "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8933347"
+  },
+  "https://www.linkedin.com/jobs/view/4497942759/": {
+    "title": "Junior CyOps Analyst",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-09T11:41:31.178803",
+    "company": "Cynet Security",
+    "location": "Tel Aviv-Yafo",
+    "link": "https://www.linkedin.com/jobs/view/4497942759/"
+  },
+  "fp:juniorcyopsanalystcynetsecurity": {
+    "title": "Junior CyOps Analyst",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-09T11:41:31.178803",
+    "company": "Cynet Security",
+    "location": "Tel Aviv-Yafo",
+    "link": "https://www.linkedin.com/jobs/view/4497942759/"
   }
 }
