@@ -716,30 +716,24 @@ def format_job(i, job):
     if job["company"]:
         people = ("https://www.linkedin.com/search/results/people/?keywords="
                   + quote(COMPANY_SUFFIXES.sub("", job["company"]).strip()))
-        lines.append(f'👥 <a href="{e(people, quote=True)}">עובדים ב-{e(job["company"])}</a>'
-                     " · הודעה לשליחה (לחיצה מעתיקה):")
-        lines.append(f"<code>{e(referral_message(job))}</code>")
+        lines.append(f'👥 <a href="{e(people, quote=True)}">עובדים ב-{e(job["company"])}</a>')
     return "\n".join(lines)
 
 
-def referral_message(job):
-    """Short Hebrew note asking an employee to pass the CV on (Hebrew reads
-    more personal than English). Fits LinkedIn's 200-character limit for
-    connection notes on a free account."""
-    title = job["title"].strip()
-    if len(title) > 45:
-        title = title[:44].rstrip() + "…"
-    company = COMPANY_SUFFIXES.sub("", job["company"]).strip()
-    if len(company) > 30:
-        company = company[:29].rstrip() + "…"
-    return (f"היי, ראיתי את משרת {title} ב-{company}. אני סטודנט שנה ג' "
-            "להנדסת תעשייה וניהול. אשמח אם תוכל/י להעביר את קורות החיים שלי. "
-            "תודה! יוגב")
+# Note asking an employee to pass the CV on. One text for every job, so it can
+# be copied once and reused. LinkedIn allows 200 characters in a connection
+# note on a free account.
+REFERRAL_NOTE = ("שלום, שמי יוגב, סטודנט שנה ג' להנדסת תעשייה וניהול. ראיתי שיש "
+                 "משרה פתוחה בחברה שבה אתה עובד, ואשמח לדעת אם אפשר להגיש דרכך "
+                 "את קורות החיים שלי, כדי להגדיל את הסיכויים שלי להתקבל. תודה רבה!")
 
 
 def build_messages(jobs):
     """Split the digest into chunks that fit Telegram's message limit."""
     header = f"📋 <b>{len(jobs)} משרות חדשות</b> · {datetime.now():%d/%m/%Y}\n\n"
+    if any(job["company"] for job in jobs):
+        header += ("✉️ הודעה לעובדים (לחיצה מעתיקה, מדביקים בבקשת חיבור ב-👥):\n"
+                   f"<code>{html.escape(REFERRAL_NOTE)}</code>\n\n")
     messages, current = [], header
     for i, job in enumerate(jobs, 1):
         block = format_job(i, job) + "\n\n"
