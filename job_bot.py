@@ -282,8 +282,18 @@ def parse_linkedin_cards(page_html):
             "link": linkedin_app_link(clean_url(html.unescape(link.group(1)))),
             "snippet": "",
             "source": "LinkedIn",
+            "people_link": linkedin_people_link(card),
         })
     return jobs
+
+
+def linkedin_people_link(card):
+    """The company's LinkedIn "People" tab (its current employees), taken
+    from the company link on the job card."""
+    match = re.search(r'linkedin\.com/company/([^/?"]+)', card)
+    if not match:
+        return ""
+    return f"https://www.linkedin.com/company/{match.group(1)}/people/"
 
 
 # LinkedIn rate-limits (HTTP 429) quickly, especially from GitHub's servers.
@@ -715,10 +725,17 @@ def format_job(i, job):
     source = job["source"] + (f" · {job['date']}" if job["date"] else "")
     lines.append(f"🌐 {e(source)}")
     lines.append(f'🔗 <a href="{e(job["link"], quote=True)}">לצפייה והגשה</a>')
-    if job["company"]:
-        people = ("https://www.linkedin.com/search/results/people/?keywords="
+    if job.get("people_link"):
+        lines.append(f'👥 <a href="{e(job["people_link"], quote=True)}">'
+                     f'עובדים ב-{e(job["company"] or "החברה")}</a>')
+    elif job["company"]:
+        # Other sites don't link to LinkedIn: search the company there, then
+        # open its "People" tab. (A people search by name also matches
+        # unrelated profiles that just contain the word.)
+        search = ("https://www.linkedin.com/search/results/companies/?keywords="
                   + quote(COMPANY_SUFFIXES.sub("", job["company"]).strip()))
-        lines.append(f'👥 <a href="{e(people, quote=True)}">עובדים ב-{e(job["company"])}</a>')
+        lines.append(f'👥 <a href="{e(search, quote=True)}">{e(job["company"])} ב-LinkedIn</a>'
+                     " ← לשונית People")
     return "\n".join(lines)
 
 
@@ -733,8 +750,8 @@ REFERRAL_NOTE = ("שלום, שמי יוגב, סטודנט שנה ג' להנדס�
 def build_messages(jobs):
     """Split the digest into chunks that fit Telegram's message limit."""
     header = f"📋 <b>{len(jobs)} משרות חדשות</b> · {datetime.now():%d/%m/%Y}\n\n"
-    if any(job["company"] for job in jobs):
-        header += ("✉️ הודעה לעובדים (לחיצה מעתיקה, מדביקים בבקשת חיבור ב-👥):\n"
+    if any(job["company"] or job.get("people_link") for job in jobs):
+        header += ("✉️ הודעה לעובדים (לחיצה מעתיקה, מדביקים בבקשת חיבור לעובד מ-👥):\n"
                    f"<code>{html.escape(REFERRAL_NOTE)}</code>\n\n")
     messages, current = [], header
     for i, job in enumerate(jobs, 1):
