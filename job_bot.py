@@ -713,7 +713,30 @@ def format_job(i, job):
     source = job["source"] + (f" · {job['date']}" if job["date"] else "")
     lines.append(f"🌐 {e(source)}")
     lines.append(f'🔗 <a href="{e(job["link"], quote=True)}">לצפייה והגשה</a>')
+    if job["company"]:
+        people = ("https://www.linkedin.com/search/results/people/?keywords="
+                  + quote(COMPANY_SUFFIXES.sub("", job["company"]).strip()))
+        lines.append(f'👥 <a href="{e(people, quote=True)}">עובדים ב-{e(job["company"])}</a>'
+                     " · הודעה לשליחה (לחיצה מעתיקה):")
+        lines.append(f"<code>{e(referral_message(job))}</code>")
     return "\n".join(lines)
+
+
+def referral_message(job):
+    """Short note asking an employee to pass the CV on. Fits LinkedIn's
+    200-character limit for connection notes on a free account."""
+    title = job["title"].strip()
+    if len(title) > 45:
+        title = title[:44].rstrip() + "…"
+    company = COMPANY_SUFFIXES.sub("", job["company"]).strip()
+    if len(company) > 30:
+        company = company[:29].rstrip() + "…"
+    if HEBREW_LETTER.search(job["title"]):
+        return (f"היי, ראיתי את משרת {title} ב-{company}. אני סטודנט שנה ג' "
+                "להנדסת תעשייה וניהול. אשמח אם תוכל/י להעביר את קורות החיים שלי. "
+                "תודה! יוגב")
+    return (f"Hi! I saw the {title} role at {company}. I'm a 3rd-year Industrial "
+            "Engineering student. Could you refer me or pass my CV on? Thanks! Yogev")
 
 
 def build_messages(jobs):
