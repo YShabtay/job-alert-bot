@@ -1,7 +1,7 @@
 """
 telegram_groups.py - reads new posts from Telegram groups you are a member of
 (using your own Telegram account, read-only), keeps the ones that look like
-student/junior jobs in your fields, and sends them to you through the job bot.
+student / part-time jobs in your fields, and sends them to you through the job bot.
 
 Runs on this Mac only (the login session gives full access to your account,
 so it must never be uploaded). Scheduled by launchd: at login and every 3 hours.
@@ -132,12 +132,13 @@ EXPERIENCE_RE = re.compile(
     r"|ניסיון של\s*(\d+)")
 EXPERIENCED_WORDS = [bot._keyword_pattern(k) for k in
                      ["מנוסה", "מנוסים", "מנוסות", "experienced"]]
-# Signs that a post without "student"/"junior" still suits a student.
+# Signs that a post without "student" still suits a student.
+# Part-time signals. "No experience" / "flexible" alone aren't enough:
+# those posts are usually full-time.
 STUDENT_FRIENDLY = [
-    "משרה חלקית", "חצי משרה", "היקף חלקי", "50%", "ימים בשבוע",
-    "ימי עבודה בשבוע", "גמישות", "גמיש", "ללא ניסיון", "ללא צורך בניסיון",
-    "ניסיון לא חובה", "אין צורך בניסיון", "part time", "part-time",
-    "no experience",
+    "משרה חלקית", "חצי משרה", "היקף חלקי", "50%", "part time", "part-time",
+    "מתאים לסטודנטים", "מתאימה לסטודנטים", "מתאים גם לסטודנטים",
+    "גמישות בשעות", "בהתאם למערכת הלימודים", "בהתאם ללימודים",
 ]
 STUDENT_FRIENDLY_PATTERNS = [bot._keyword_pattern(k) for k in STUDENT_FRIENDLY]
 # Research positions for master's/PhD students, and office-manager roles.
@@ -161,8 +162,8 @@ def needs_experience(lower):
 def is_relevant(text):
     """Job-post version of job_bot.matches_filters for free-text posts:
     the first line acts as the title, the whole post as the description.
-    Looser than the bot: a post without "student"/"junior" is kept too if it
-    is part-time or needs no experience, and doesn't ask for 2+ years."""
+    Looser than the bot: a post without "student" is kept too if it says it
+    is part-time / fits students and doesn't ask for 2+ years."""
     lower = text.lower()
     first_line = lower.strip().split("\n", 1)[0]
     if any(p.search(first_line) for p in bot.EXCLUDE_PATTERNS):
@@ -175,11 +176,12 @@ def is_relevant(text):
         return False
     if not any(p.search(lower) for p in bot.ROLE_PATTERNS + EXTRA_ROLE_PATTERNS):
         return False
+    if any(p.search(lower) for p in bot.FULL_TIME_PATTERNS):
+        return False
     if (any(p.search(first_line) for p in bot.LEVEL_PATTERNS)
             or any(p.search(lower) for p in bot.LEVEL_SNIPPET_PATTERNS)):
         return True
-    # No "student"/"junior": keep only part-time or no-experience posts that
-    # a student can actually take.
+    # No "student": keep only part-time posts a student can actually take.
     if needs_experience(lower):
         return False
     if MANAGER_RE.search(first_line) and not MANAGER_OK_RE.search(first_line):

@@ -1,5 +1,5 @@
 """
-job_bot.py - finds new student/junior jobs in Israel and sends a daily
+job_bot.py - finds new student / part-time jobs in Israel and sends a daily
 digest to Telegram.
 
 Sources:
@@ -42,23 +42,23 @@ MAX_JOB_AGE_DAYS = 3
 # Free and unlimited, so it can be a longer list.
 LINKEDIN_KEYWORDS = [
     "Student Data Analyst",
-    "Junior Data Analyst",
+    "Supply Chain Student",
     "Data Analyst Student",
     "BI Student",
     "Data Engineer Student",
-    "Junior Data Engineer",
+    "Procurement Student",
     "Data Science Student",
-    "Junior Data Scientist",
+    "Analyst Student Position",
     "Data Scientist Intern",
     "Industrial Engineering Student",
     "סטודנט תעשייה וניהול",
     "PMO Student",
     "Project Student",
-    "Junior Project Manager",
+    "Part Time Data Analyst",
     "Operations Student",
-    "Junior Product Manager",
+    "Quality Student",
     "Product Manager Student",
-    "Associate Product Manager",
+    "Logistics Student",
     "Product Student",
     "Information Systems Student",
     "סטודנט מערכות מידע",
@@ -86,9 +86,9 @@ ISRAELI_SITE_KEYWORDS = [
     "סטודנט מערכות מידע",
     "סטודנט ניהול פרויקטים",
     "סטודנט ניהול מוצר",
-    "מנהל מוצר ג'וניור",
+    "סטודנט רכש",
     "סטודנט BI",
-    "ג'וניור דאטה",
+    "משרה חלקית אנליסט",
 ]
 
 # ---- Google via SerpApi (optional) ----
@@ -117,7 +117,8 @@ SEARCH_TIME = "qdr:d"
 
 # A result is kept only if it matches BOTH groups:
 #   at least one ROLE keyword (checked in the title)
-#   AND at least one LEVEL keyword (checked in the title or snippet).
+#   AND at least one LEVEL keyword (checked in the title or snippet)
+#   AND no FULL_TIME keyword (title or snippet).
 
 # Group A - professional field
 ROLE_KEYWORDS = [
@@ -134,17 +135,18 @@ ROLE_KEYWORDS = [
     "מנהל/ת מוצר", "מנהל.ת מוצר", "צוות מוצר", "צוות המוצר", "מחלקת מוצר",
 ]
 
-# Group B - experience level
+# Group B - jobs a student can take alongside studies. Junior / graduate /
+# entry-level roles are NOT here: they are almost always full-time (Dec 2026).
 LEVEL_KEYWORDS = [
-    "student", "students", "סטודנט", "סטודנטית", "junior", "ג'וניור", "גוניור",
-    "intern", "internship", "התמחות", "מתמחה", "graduate", "בוגר",
-    "entry", "entry-level",
+    "student", "students", "סטודנט", "סטודנטית", "intern", "internship", "מתמחה",
+    "part time", "part-time", "משרה חלקית", "חלקית", "חצי משרה", "היקף חלקי",
 ]
 
-# LEVEL keywords that count only in the title. In a job description they
-# usually mean something else: a degree requirement ("בוגר תואר ראשון") or a
-# specialization ("יתרון אם ההתמחות היא במערכות מידע"), not an entry-level role.
-LEVEL_TITLE_ONLY = ["בוגר", "graduate", "התמחות"]
+# LEVEL keywords that count only in the title (none at the moment).
+LEVEL_TITLE_ONLY = []
+
+# Drop a result if its title or snippet says it's full-time.
+FULL_TIME_KEYWORDS = ["full time", "full-time", "fulltime", "משרה מלאה", "היקף מלא"]
 
 # Drop a result if its title contains any of these.
 # Note: "manager" alone is intentionally NOT here, so roles like
@@ -507,6 +509,7 @@ LEVEL_SNIPPET_PATTERNS = [_keyword_pattern(k) for k in LEVEL_KEYWORDS
                           if k not in LEVEL_TITLE_ONLY]
 EXCLUDE_PATTERNS = [_keyword_pattern(k) for k in EXCLUDE_KEYWORDS]
 EXCLUDE_COMPANY_PATTERNS = [_keyword_pattern(k) for k in EXCLUDE_COMPANIES]
+FULL_TIME_PATTERNS = [_keyword_pattern(k) for k in FULL_TIME_KEYWORDS]
 
 
 def is_allowed_url(url):
@@ -536,6 +539,8 @@ def matches_filters(job):
     snippet = job["snippet"].lower()
     if not (any(p.search(title) for p in LEVEL_PATTERNS)
             or any(p.search(snippet) for p in LEVEL_SNIPPET_PATTERNS)):
+        return False
+    if any(p.search(f"{title} {snippet}") for p in FULL_TIME_PATTERNS):
         return False
     return True
 
