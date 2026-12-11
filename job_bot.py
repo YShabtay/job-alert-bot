@@ -168,6 +168,9 @@ EXCLUDE_KEYWORDS = [
     "מכירות", "sales", "customer service", "help desk", "תמיכה טכנית",
     # "product" roles that aren't product management
     "designer", "product testing", "tester", "מעצב", "מעצבת",
+    # master's / PhD student positions (e.g. "Data Analyst - Msc Student position")
+    "msc", "m.sc", "master's", "masters student", "master student", "phd", "ph.d",
+    "תואר שני", "תואר שלישי", "דוקטורט",
     # legal roles (for law students, e.g. "Legal Operations Intern")
     "legal", "law", "משפטי", "משפטית", "משפטים", "עורך דין", "עורכת דין",
     # "Data Entry" would otherwise pass via "data" + "entry"
