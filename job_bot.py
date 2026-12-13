@@ -24,6 +24,7 @@ import sys
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 import requests
@@ -826,10 +827,13 @@ def main():
         return
 
     if not new_jobs:
-        # The midday run (QUIET_IF_EMPTY=1) stays silent when there is nothing
-        # new, so the "no new jobs" status arrives at most once a day.
-        if os.getenv("QUIET_IF_EMPTY") and sum(counts.values()) > 0:
-            print("Nothing new - quiet run, no status message.")
+        # The "no new jobs" status arrives at most once a day: the first empty
+        # run of the day sends it, later ones stay silent. (GitHub often starts
+        # scheduled runs hours late, so which cron fired says little about the
+        # time of day.)
+        today = datetime.now(ZoneInfo("Asia/Jerusalem")).strftime("%Y-%m-%d")
+        if seen.get("_status", {}).get("date") == today and sum(counts.values()) > 0:
+            print("Nothing new - status already sent today, staying quiet.")
             return
         # Send a short status so a quiet day is distinguishable from a broken run
         if sum(counts.values()) == 0:
@@ -839,6 +843,9 @@ def main():
             status = (f"✅ נבדק היום ({datetime.now():%d/%m/%Y}): אין משרות חדשות.\n"
                       f"תוצאות שנסרקו: {html.escape(sources_line)}")
         send_telegram(status, token, chat_id)
+        # No "link"/"company" fields, so readers of the job records skip it
+        seen["_status"] = {"date": today, "seen_at": datetime.now().isoformat()}
+        save_seen(seen)
         print("Nothing new - status message sent.")
         return
 
