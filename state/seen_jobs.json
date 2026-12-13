@@ -3856,5 +3856,21 @@
     "company": "חברה חסויה",
     "location": "מספר מקומות",
     "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8848025"
+  },
+  "https://www.linkedin.com/jobs/view/4501780133/": {
+    "title": "PMO Student @ R&D",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-13T13:57:28.701954",
+    "company": "Eitan Medical",
+    "location": "Netanya",
+    "link": "https://www.linkedin.com/jobs/view/4501780133/"
+  },
+  "fp:pmostudentrdeitanmedical": {
+    "title": "PMO Student @ R&D",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-13T13:57:28.701954",
+    "company": "Eitan Medical",
+    "location": "Netanya",
+    "link": "https://www.linkedin.com/jobs/view/4501780133/"
   }
 }
