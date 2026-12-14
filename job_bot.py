@@ -704,19 +704,38 @@ def save_seen(seen):
 
 # ---------- Telegram ----------
 
+# Waits (seconds) before each retry when Telegram doesn't answer.
+TELEGRAM_RETRY_WAITS = [5, 20]
+
+
 def send_telegram(text, token, chat_id):
-    resp = requests.post(
-        f"https://api.telegram.org/bot{token}/sendMessage",
-        json={
-            "chat_id": chat_id,
-            "text": text,
-            "parse_mode": "HTML",
-            "link_preview_options": {"is_disabled": True},
-        },
-        timeout=30,
-    )
-    if not resp.ok:
-        raise RuntimeError(f"Telegram error {resp.status_code}: {resp.text}")
+    """Retries network errors and Telegram outages (429/5xx). After a read
+    timeout the message may already have arrived, so a retry can repeat one
+    message; crashing is worse, since the next run would resend all the jobs."""
+    for wait in TELEGRAM_RETRY_WAITS + [None]:
+        try:
+            resp = requests.post(
+                f"https://api.telegram.org/bot{token}/sendMessage",
+                json={
+                    "chat_id": chat_id,
+                    "text": text,
+                    "parse_mode": "HTML",
+                    "link_preview_options": {"is_disabled": True},
+                },
+                timeout=30,
+            )
+        except (requests.ConnectionError, requests.Timeout) as ex:
+            if wait is None:
+                raise
+            problem = type(ex).__name__  # the full error can contain the token
+        else:
+            if resp.ok:
+                return
+            if wait is None or not (resp.status_code == 429 or resp.status_code >= 500):
+                raise RuntimeError(f"Telegram error {resp.status_code}: {resp.text}")
+            problem = f"error {resp.status_code}"
+        print(f"Telegram {problem} - retrying in {wait}s")
+        time.sleep(wait)
 
 
 def format_job(i, job):
