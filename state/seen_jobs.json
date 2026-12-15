@@ -3892,5 +3892,37 @@
   "_status": {
     "date": "2026-12-15",
     "seen_at": "2026-12-15T08:59:59.065898"
+  },
+  "https://www.linkedin.com/jobs/view/4500726729/": {
+    "title": "International Project & Digital Communications Assistant (Student Position)",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-15T19:44:51.033617",
+    "company": "Virtual Exchange Center",
+    "location": "Israel",
+    "link": "https://www.linkedin.com/jobs/view/4500726729/"
+  },
+  "fp:internationalprojectdigitalcommunicationsassistantstudentpositionvirtualexchangecenter": {
+    "title": "International Project & Digital Communications Assistant (Student Position)",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-15T19:44:51.033617",
+    "company": "Virtual Exchange Center",
+    "location": "Israel",
+    "link": "https://www.linkedin.com/jobs/view/4500726729/"
+  },
+  "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8943691": {
+    "title": "סטודנט להנדסת תעשייה וניהול - אפיון תהליכים ופרויקטים דיגיטליים",
+    "source": "AllJobs",
+    "seen_at": "2026-12-15T19:44:51.033617",
+    "company": "2000 מחברים את עם ישראל",
+    "location": "מספר מקומות",
+    "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8943691"
+  },
+  "fp:סטודנטלהנדסתתעשייהוניהולאפיוןתהליכיםופרויקטיםדיגיטליים2000מחבריםאתעםישראל": {
+    "title": "סטודנט להנדסת תעשייה וניהול - אפיון תהליכים ופרויקטים דיגיטליים",
+    "source": "AllJobs",
+    "seen_at": "2026-12-15T19:44:51.033617",
+    "company": "2000 מחברים את עם ישראל",
+    "location": "מספר מקומות",
+    "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8943691"
   }
 }
