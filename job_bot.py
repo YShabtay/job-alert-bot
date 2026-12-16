@@ -88,6 +88,10 @@ ISRAELI_SITE_KEYWORDS = [
     "סטודנט ניהול פרויקטים",
     "סטודנט ניהול מוצר",
     "סטודנט רכש",
+    "סטודנט איכות",
+    "סטודנט תפעול",
+    "סטודנט לוגיסטיקה",
+    "סטודנט שרשרת אספקה",
     "סטודנט BI",
     "משרה חלקית אנליסט",
 ]
@@ -130,6 +134,7 @@ ROLE_KEYWORDS = [
     # Hebrew/English equivalents and core תעשייה וניהול fields
     "תפעול", "business intelligence", "supply chain", "שרשרת אספקה",
     "logistics", "לוגיסטיקה", "procurement", "purchasing", "רכש",
+    "quality", "איכות", "erp", "priority", "פריוריטי",
     # product management. Hebrew is phrase-only, since "מוצר" alone also
     # matches warehouse/retail jobs ("סטודנט למחסן מוצרים").
     "product", "products", "ניהול מוצר", "מנהל מוצר", "מנהלת מוצר",
@@ -172,6 +177,8 @@ EXCLUDE_KEYWORDS = [
     # master's / PhD student positions (e.g. "Data Analyst - Msc Student position")
     "msc", "m.sc", "master's", "masters student", "master student", "phd", "ph.d",
     "תואר שני", "תואר שלישי", "דוקטורט",
+    # environmental roles, which would otherwise pass via "איכות"
+    "איכות הסביבה", "איכות סביבה",
     # legal roles (for law students, e.g. "Legal Operations Intern")
     "legal", "law", "משפטי", "משפטית", "משפטים", "עורך דין", "עורכת דין",
     # "Data Entry" would otherwise pass via "data" + "entry"

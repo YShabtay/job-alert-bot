@@ -15,3 +15,6 @@ telegram_groups_state.json
 telegram_groups_state.tmp
 telegram_groups.log
 .env.bak
+.DS_Store
+# personal CVs - this repo is public
+קורות חיים*/
