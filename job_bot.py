@@ -128,7 +128,7 @@ SEARCH_TIME = "qdr:d"
 # Group A - professional field
 ROLE_KEYWORDS = [
     "data", "נתונים", "דאטה", "דאטה סיינס", "מדעי הנתונים", "analyst", "אנליסט", "אנליסטית", "bi",
-    "industrial", "תעשייה וניהול", "תעשיה וניהול",
+    "industrial", "תעשייה וניהול", "תעשיה וניהול", "חקר ביצועים",
     "pmo", "project", "projects", "פרויקט", "פרויקטים",
     "information systems", "מערכות מידע", "operations", "אופרציה",
     # Hebrew/English equivalents and core תעשייה וניהול fields
@@ -171,7 +171,7 @@ EXCLUDE_KEYWORDS = [
     "תכנון ובקרת ייצור", "תכנון ובקרה",
     # customer service / sales / support
     "שירות לקוחות", "נציג", "נציגת", "נציג/ת", "מוקד", "טלמרקטינג",
-    "מכירות", "sales", "customer service", "help desk", "תמיכה טכנית",
+    "מכירות", "sales", "sdr", "bdr", "customer service", "help desk", "תמיכה טכנית",
     # "product" roles that aren't product management
     "designer", "product testing", "tester", "מעצב", "מעצבת",
     # master's / PhD student positions (e.g. "Data Analyst - Msc Student position")

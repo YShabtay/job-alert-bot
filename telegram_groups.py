@@ -159,12 +159,17 @@ def needs_experience(lower):
     return any(p.search(lower) for p in EXPERIENCED_WORDS)
 
 
+# Channel boilerplate that would match a role word: "ציון איכות: 86/100" is the
+# channel's own score for the post, not a quality job.
+BOILERPLATE_RE = re.compile(r"ציון איכות[^\n]*")
+
+
 def is_relevant(text):
     """Job-post version of job_bot.matches_filters for free-text posts:
     the first line acts as the title, the whole post as the description.
     Looser than the bot: a post without "student" is kept too if it says it
     is part-time / fits students and doesn't ask for 2+ years."""
-    lower = text.lower()
+    lower = BOILERPLATE_RE.sub("", text).lower()
     first_line = lower.strip().split("\n", 1)[0]
     if any(p.search(first_line) for p in bot.EXCLUDE_PATTERNS):
         return False
@@ -194,6 +199,14 @@ def is_relevant(text):
 # Matched against the UTF-16 "surrogate" form of the text (see split_items).
 ITEM_MARKERS = re.compile("|".join(re.escape(add_surrogate(m)) for m in ["🔹", "🆕", "💼"]))
 
+# Another digest format: lettered jobs, each with a company line below it
+# ("ב. Data Analyst Student" / "🏢 Elbit · 📍 חיפה"), grouped by area ("▪️ מרכז (3)").
+BIDI = "\u200e\u200f\u202a-\u202e\u2066-\u2069"
+LETTERED_ITEM = re.compile(
+    rf"^[{BIDI}\s]*[א-ת]{{1,2}}\.[ \t{BIDI}]+(?=[^\n]+\n[{BIDI}\s]*{add_surrogate('🏢')})", re.M)
+AREA_HEADER = re.compile(rf"^[{BIDI}\s]*▪[^\n]*$", re.M)
+BIDI_RE = re.compile(f"[{BIDI}]")
+
 
 def _entity_url(entity, surrogate_text):
     if isinstance(entity, MessageEntityTextUrl):
@@ -211,9 +224,10 @@ def split_items(msg):
         return []
     # Entity offsets count UTF-16 units, so work on the surrogate form.
     st = add_surrogate(text)
-    starts = [m.start() for m in ITEM_MARKERS.finditer(st)]
-    spans = ([(a, b) for a, b in zip(starts, starts[1:] + [len(st)])]
-             if len(starts) >= 2 else [(0, len(st))])
+    lettered = [m.end() for m in LETTERED_ITEM.finditer(st)]
+    starts = lettered or [m.start() for m in ITEM_MARKERS.finditer(st)]
+    spans = (list(zip(starts, starts[1:] + [len(st)]))
+             if lettered or len(starts) >= 2 else [(0, len(st))])
     items = []
     for a, b in spans:
         url = None
@@ -222,7 +236,13 @@ def split_items(msg):
                 url = _entity_url(entity, st)
                 if url:
                     break
-        items.append((del_surrogate(st[a:b]).strip(), url))
+        item = st[a:b]
+        if lettered:
+            # drop the next area's header and the next job's letter ("ג.")
+            item = AREA_HEADER.split(item, maxsplit=1)[0]
+            item = re.sub(rf"\n[{BIDI}\s]*[א-ת]{{1,2}}\.[\s{BIDI}]*$", "", item)
+            item = BIDI_RE.sub("", item)
+        items.append((del_surrogate(item).strip(), url))
     return items
 
 
