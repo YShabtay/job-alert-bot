@@ -4068,5 +4068,37 @@
     "company": "חברה חסויה",
     "location": "מספר מקומות",
     "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8935386"
+  },
+  "https://www.linkedin.com/jobs/view/4502831148/": {
+    "title": "NPI Supply Chain Department Student",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-20T16:21:53.008078",
+    "company": "KLA",
+    "location": "Migdal HaEmeq",
+    "link": "https://www.linkedin.com/jobs/view/4502831148/"
+  },
+  "fp:npisupplychaindepartmentstudentkla": {
+    "title": "NPI Supply Chain Department Student",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-20T16:21:53.008078",
+    "company": "KLA",
+    "location": "Migdal HaEmeq",
+    "link": "https://www.linkedin.com/jobs/view/4502831148/"
+  },
+  "https://www.linkedin.com/jobs/view/4502842034/": {
+    "title": "Finance & Operations Student",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-20T16:21:53.008078",
+    "company": "Vort AI",
+    "location": "Tel Aviv District, Israel",
+    "link": "https://www.linkedin.com/jobs/view/4502842034/"
+  },
+  "fp:financeoperationsstudentvortai": {
+    "title": "Finance & Operations Student",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-20T16:21:53.008078",
+    "company": "Vort AI",
+    "location": "Tel Aviv District, Israel",
+    "link": "https://www.linkedin.com/jobs/view/4502842034/"
   }
 }
