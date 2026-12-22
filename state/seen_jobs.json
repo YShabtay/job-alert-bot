@@ -4100,5 +4100,53 @@
     "company": "Vort AI",
     "location": "Tel Aviv District, Israel",
     "link": "https://www.linkedin.com/jobs/view/4502842034/"
+  },
+  "https://www.linkedin.com/jobs/view/4503195301/": {
+    "title": "NOC Analyst | Student Position",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-22T18:12:48.491531",
+    "company": "Confidential",
+    "location": "Center District, Israel",
+    "link": "https://www.linkedin.com/jobs/view/4503195301/"
+  },
+  "fp:nocanalyststudentpositionconfidential": {
+    "title": "NOC Analyst | Student Position",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-22T18:12:48.491531",
+    "company": "Confidential",
+    "location": "Center District, Israel",
+    "link": "https://www.linkedin.com/jobs/view/4503195301/"
+  },
+  "https://www.drushim.co.il/job/39213552/400d67a0": {
+    "title": "דרוש/ה עוזר/ת רכש וניהול מלאי – משרת סטודנט",
+    "source": "דרושים",
+    "seen_at": "2026-12-22T18:12:48.491531",
+    "company": "- חסוי -",
+    "location": "שילת",
+    "link": "https://www.drushim.co.il/job/39213552/400d67a0"
+  },
+  "fp:דרושהעוזרתרכשוניהולמלאימשרתסטודנטחסוי": {
+    "title": "דרוש/ה עוזר/ת רכש וניהול מלאי – משרת סטודנט",
+    "source": "דרושים",
+    "seen_at": "2026-12-22T18:12:48.491531",
+    "company": "- חסוי -",
+    "location": "שילת",
+    "link": "https://www.drushim.co.il/job/39213552/400d67a0"
+  },
+  "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8952224": {
+    "title": "סטודנט/ית למחלקת הרכש",
+    "source": "AllJobs",
+    "seen_at": "2026-12-22T18:12:48.491531",
+    "company": "",
+    "location": "תל אביב יפו",
+    "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8952224"
+  },
+  "fp:סטודנטיתלמחלקתהרכש": {
+    "title": "סטודנט/ית למחלקת הרכש",
+    "source": "AllJobs",
+    "seen_at": "2026-12-22T18:12:48.491531",
+    "company": "",
+    "location": "תל אביב יפו",
+    "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8952224"
   }
 }
