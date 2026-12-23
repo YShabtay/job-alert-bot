@@ -4148,5 +4148,37 @@
     "company": "",
     "location": "תל אביב יפו",
     "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8952224"
+  },
+  "https://www.linkedin.com/jobs/view/4504652391/": {
+    "title": "Fraud & Risk Analyst Intern",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-23T18:04:38.551053",
+    "company": "Intuit",
+    "location": "Petah Tikva",
+    "link": "https://www.linkedin.com/jobs/view/4504652391/"
+  },
+  "fp:fraudriskanalystinternintuit": {
+    "title": "Fraud & Risk Analyst Intern",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-23T18:04:38.551053",
+    "company": "Intuit",
+    "location": "Petah Tikva",
+    "link": "https://www.linkedin.com/jobs/view/4504652391/"
+  },
+  "https://www.drushim.co.il/job/39468513/43fbd6ba": {
+    "title": "מתאים לסטודנטים-מקליד/ת נתונים בנתב\"ג",
+    "source": "דרושים",
+    "seen_at": "2026-12-23T18:04:38.551053",
+    "company": "UPS",
+    "location": "מספר מקומות",
+    "link": "https://www.drushim.co.il/job/39468513/43fbd6ba"
+  },
+  "fp:מתאיםלסטודנטיםמקלידתנתוניםבנתבגups": {
+    "title": "מתאים לסטודנטים-מקליד/ת נתונים בנתב\"ג",
+    "source": "דרושים",
+    "seen_at": "2026-12-23T18:04:38.551053",
+    "company": "UPS",
+    "location": "מספר מקומות",
+    "link": "https://www.drushim.co.il/job/39468513/43fbd6ba"
   }
 }
