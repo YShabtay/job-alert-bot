@@ -4180,5 +4180,53 @@
     "company": "UPS",
     "location": "מספר מקומות",
     "link": "https://www.drushim.co.il/job/39468513/43fbd6ba"
+  },
+  "https://www.linkedin.com/jobs/view/4504225354/": {
+    "title": "Quality Engineering Student",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-24T17:53:13.265623",
+    "company": "Elbit Systems Israel",
+    "location": "Karmiel",
+    "link": "https://www.linkedin.com/jobs/view/4504225354/"
+  },
+  "fp:qualityengineeringstudentelbitsystemsisrael": {
+    "title": "Quality Engineering Student",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-24T17:53:13.265623",
+    "company": "Elbit Systems Israel",
+    "location": "Karmiel",
+    "link": "https://www.linkedin.com/jobs/view/4504225354/"
+  },
+  "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8944924": {
+    "title": "סטודנט /ית לבקרת איכות- משרה חלקית",
+    "source": "AllJobs",
+    "seen_at": "2026-12-24T17:53:13.265623",
+    "company": "CBC ISRAEL",
+    "location": "נתיבות",
+    "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8944924"
+  },
+  "fp:סטודנטיתלבקרתאיכותמשרהחלקיתcbcisrael": {
+    "title": "סטודנט /ית לבקרת איכות- משרה חלקית",
+    "source": "AllJobs",
+    "seen_at": "2026-12-24T17:53:13.265623",
+    "company": "CBC ISRAEL",
+    "location": "נתיבות",
+    "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8944924"
+  },
+  "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8932981": {
+    "title": "דרוש /ה עובד /ת תפעול לרשת דיור מוגן בגני תקווה",
+    "source": "AllJobs",
+    "seen_at": "2026-12-24T17:53:13.265623",
+    "company": "Jobs.ai",
+    "location": "מספר מקומות",
+    "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8932981"
+  },
+  "fp:דרושהעובדתתפעוללרשתדיורמוגןבגניתקווהjobsai": {
+    "title": "דרוש /ה עובד /ת תפעול לרשת דיור מוגן בגני תקווה",
+    "source": "AllJobs",
+    "seen_at": "2026-12-24T17:53:13.265623",
+    "company": "Jobs.ai",
+    "location": "מספר מקומות",
+    "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8932981"
   }
 }
