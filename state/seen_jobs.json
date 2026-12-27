@@ -4228,5 +4228,101 @@
     "company": "Jobs.ai",
     "location": "מספר מקומות",
     "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8932981"
+  },
+  "https://www.linkedin.com/jobs/view/4504723969/": {
+    "title": "Operations Research Student Position",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-27T17:32:18.695593",
+    "company": "Elbit Systems Israel",
+    "location": "Netanya",
+    "link": "https://www.linkedin.com/jobs/view/4504723969/"
+  },
+  "fp:operationsresearchstudentpositionelbitsystemsisrael": {
+    "title": "Operations Research Student Position",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-27T17:32:18.695593",
+    "company": "Elbit Systems Israel",
+    "location": "Netanya",
+    "link": "https://www.linkedin.com/jobs/view/4504723969/"
+  },
+  "https://www.linkedin.com/jobs/view/4506638978/": {
+    "title": "Finance Operations analyst - Student position",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-27T17:32:18.695593",
+    "company": "Global-e",
+    "location": "Petah Tikva",
+    "link": "https://www.linkedin.com/jobs/view/4506638978/"
+  },
+  "fp:financeoperationsanalyststudentpositionglobale": {
+    "title": "Finance Operations analyst - Student position",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-27T17:32:18.695593",
+    "company": "Global-e",
+    "location": "Petah Tikva",
+    "link": "https://www.linkedin.com/jobs/view/4506638978/"
+  },
+  "https://www.drushim.co.il/job/39523765/05832e23": {
+    "title": "משרת סטודנט/ית רפרנט/ית תפעול למערך הייצור באשדוד",
+    "source": "דרושים",
+    "seen_at": "2026-12-27T17:32:18.695593",
+    "company": "לין ביכלר ראשי",
+    "location": "אשדוד",
+    "link": "https://www.drushim.co.il/job/39523765/05832e23"
+  },
+  "fp:משרתסטודנטיתרפרנטיתתפעוללמערךהייצורבאשדודליןביכלרראשי": {
+    "title": "משרת סטודנט/ית רפרנט/ית תפעול למערך הייצור באשדוד",
+    "source": "דרושים",
+    "seen_at": "2026-12-27T17:32:18.695593",
+    "company": "לין ביכלר ראשי",
+    "location": "אשדוד",
+    "link": "https://www.drushim.co.il/job/39523765/05832e23"
+  },
+  "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8957961": {
+    "title": "רפרנט /ית תפעול | משרת סטודנט",
+    "source": "AllJobs",
+    "seen_at": "2026-12-27T17:32:18.695593",
+    "company": "Enterprise",
+    "location": "מספר מקומות",
+    "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8957961"
+  },
+  "fp:רפרנטיתתפעולמשרתסטודנטenterprise": {
+    "title": "רפרנט /ית תפעול | משרת סטודנט",
+    "source": "AllJobs",
+    "seen_at": "2026-12-27T17:32:18.695593",
+    "company": "Enterprise",
+    "location": "מספר מקומות",
+    "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8957961"
+  },
+  "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8959010": {
+    "title": "סטודנט /ית אחראי /ת תהליכים במערכות מידע",
+    "source": "AllJobs",
+    "seen_at": "2026-12-27T17:32:18.695593",
+    "company": "חברת נתיבי אילון בעמ",
+    "location": "ראשון לציון",
+    "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8959010"
+  },
+  "fp:סטודנטיתאחראיתתהליכיםבמערכותמידעחברתנתיביאילון": {
+    "title": "סטודנט /ית אחראי /ת תהליכים במערכות מידע",
+    "source": "AllJobs",
+    "seen_at": "2026-12-27T17:32:18.695593",
+    "company": "חברת נתיבי אילון בעמ",
+    "location": "ראשון לציון",
+    "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8959010"
+  },
+  "https://www.jobmaster.co.il/jobs/checknum.asp?key=9957779": {
+    "title": "סטודנט/ית אחראי/ת תהליכים במערכות מידע",
+    "source": "JobMaster",
+    "seen_at": "2026-12-27T17:32:18.695593",
+    "company": "חברת נתיבי איילון בע\"מ",
+    "location": "ראשון לציון",
+    "link": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9957779"
+  },
+  "fp:סטודנטיתאחראיתתהליכיםבמערכותמידעחברתנתיביאיילון": {
+    "title": "סטודנט/ית אחראי/ת תהליכים במערכות מידע",
+    "source": "JobMaster",
+    "seen_at": "2026-12-27T17:32:18.695593",
+    "company": "חברת נתיבי איילון בע\"מ",
+    "location": "ראשון לציון",
+    "link": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9957779"
   }
 }
