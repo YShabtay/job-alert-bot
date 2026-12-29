@@ -4388,5 +4388,53 @@
     "company": "גפן השמות",
     "location": "ראשון לציון",
     "link": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9958210"
+  },
+  "https://www.linkedin.com/jobs/view/4505076810/": {
+    "title": "Medical Imaging & Data Processing Student",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-29T19:04:25.867279",
+    "company": "Edwards Lifesciences",
+    "location": "Caesarea",
+    "link": "https://www.linkedin.com/jobs/view/4505076810/"
+  },
+  "fp:medicalimagingdataprocessingstudentedwardslifesciences": {
+    "title": "Medical Imaging & Data Processing Student",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-29T19:04:25.867279",
+    "company": "Edwards Lifesciences",
+    "location": "Caesarea",
+    "link": "https://www.linkedin.com/jobs/view/4505076810/"
+  },
+  "https://www.linkedin.com/jobs/view/4505300229/": {
+    "title": "Operations & Logistics Specialist (Part-Time)",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-29T19:04:25.867279",
+    "company": "Expander Group",
+    "location": "Tel Aviv-Yafo",
+    "link": "https://www.linkedin.com/jobs/view/4505300229/"
+  },
+  "fp:operationslogisticsspecialistparttimeexpandergroup": {
+    "title": "Operations & Logistics Specialist (Part-Time)",
+    "source": "LinkedIn",
+    "seen_at": "2026-12-29T19:04:25.867279",
+    "company": "Expander Group",
+    "location": "Tel Aviv-Yafo",
+    "link": "https://www.linkedin.com/jobs/view/4505300229/"
+  },
+  "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8962143": {
+    "title": "סטודנט/ית לניהול פרויקטים",
+    "source": "AllJobs",
+    "seen_at": "2026-12-29T19:04:25.867279",
+    "company": "",
+    "location": "רמלה",
+    "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8962143"
+  },
+  "fp:סטודנטיתלניהולפרויקטים": {
+    "title": "סטודנט/ית לניהול פרויקטים",
+    "source": "AllJobs",
+    "seen_at": "2026-12-29T19:04:25.867279",
+    "company": "",
+    "location": "רמלה",
+    "link": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8962143"
   }
 }
